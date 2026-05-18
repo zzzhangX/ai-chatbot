@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI 问答助手
+
+基于 Next.js App Router、Vercel AI SDK、OpenAI-compatible API、TypeScript 和 Tailwind CSS 的基础聊天应用。已支持：
+
+- 基础聊天 UI
+- Kimi / DeepSeek / OpenAI 模型接口
+- 流式输出
+- 清空对话
+- 重新生成最后一次回答
+- 停止当前生成
 
 ## Getting Started
 
-First, run the development server:
+先配置环境变量：
+
+```bash
+cp .env.example .env.local
+```
+
+然后在 `.env.local` 中填写真实的模型配置。
+
+DeepSeek 示例：
+
+```bash
+AI_PROVIDER=deepseek
+AI_API_KEY=sk-your-deepseek-api-key
+AI_BASE_URL=https://api.deepseek.com
+AI_MODEL=deepseek-v4-flash
+```
+
+Kimi 示例：
+
+```bash
+AI_PROVIDER=kimi
+AI_API_KEY=sk-your-kimi-api-key
+AI_BASE_URL=https://api.moonshot.cn/v1
+AI_MODEL=kimi-k2.6
+```
+
+OpenAI 示例：
+
+```bash
+AI_PROVIDER=openai
+AI_API_KEY=sk-your-openai-api-key
+AI_BASE_URL=https://api.openai.com/v1
+AI_MODEL=gpt-5.4-mini
+```
+
+如果服务商接口地址或模型名变化，替换 `AI_BASE_URL` 和 `AI_MODEL` 即可。
+
+启动开发服务：
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+打开 [http://localhost:3000](http://localhost:3000) 查看页面。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 主要文件
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/app/page.tsx`：聊天界面、输入框、清空、停止生成、重新生成。
+- `src/app/api/chat/route.ts`：流式聊天接口，负责请求校验、模型调用和流式响应。
+- `src/lib/ai-config.ts`：模型 Provider 配置，支持 Kimi、DeepSeek 和 OpenAI。
+- `src/app/globals.css`：全局主题变量和基础样式。
 
-## Learn More
+## 验证
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+如果要验证真实对话，请确保 `.env.local` 中存在可用的 `AI_API_KEY`，并在修改环境变量后重启开发服务。

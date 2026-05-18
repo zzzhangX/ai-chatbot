@@ -32,6 +32,8 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# 保留环境变量示例，真实密钥仍由 .env.local 等文件保存并被忽略。
+!.env.example
 
 # vercel
 .vercel
