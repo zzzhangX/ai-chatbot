@@ -29,8 +29,16 @@ export function MessageList({
 
   return (
     <div className="space-y-6 px-5 py-6 sm:px-7">
-      {messages.map((message) => (
-        <ChatMessage key={message.id} message={message} />
+      {messages.map((message, index) => (
+        <ChatMessage
+          key={message.id}
+          isGenerating={
+            isGenerating &&
+            message.role === "assistant" &&
+            index === messages.length - 1
+          }
+          message={message}
+        />
       ))}
 
       {status === "submitted" && (
